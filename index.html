@@ -4,26 +4,26 @@
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
 body{background:#fff8f3;color:#222}
-header{background:#111;color:#f5c86b;padding:15px;text-align:center;position:sticky;top:0;z-index:9}
-.hero{background:linear-gradient(#0009,#0009),url(https://images.unsplash.com/photo-1560066984-138dadb4c035?w=1000) center/cover;color:#fff;text-align:center;padding:70px 15px}
-.hero h1{font-size:34px}.hero span{color:#f5c86b}
-.btn{background:#f5c86b;color:#111;padding:12px 22px;border:0;border-radius:30px;font-weight:bold;display:inline-block;margin:8px;text-decoration:none}
-section{padding:25px 15px;max-width:1000px;margin:auto}
-h2{text-align:center;margin-bottom:15px}
-.tabs{text-align:center}.tabs button{padding:9px 16px;border-radius:20px;border:1px solid #ddd;background:#fff;margin:4px}
+header{background:#111;color:#f5c86b;padding:12px;text-align:center;position:sticky;top:0;z-index:9}
+.hero{background:linear-gradient(#0009,#0009),url(https://images.unsplash.com/photo-1560066984-138dadb4c035?w=1000) center/cover;color:#fff;text-align:center;padding:55px 15px}
+.hero h1{font-size:32px}.hero span{color:#f5c86b}
+.btn{background:#f5c86b;color:#111;padding:11px 20px;border:0;border-radius:30px;font-weight:bold;display:inline-block;margin:7px;text-decoration:none}
+section{padding:22px 12px;max-width:1000px;margin:auto}
+h2{text-align:center;margin-bottom:14px;font-size:21px}
+.tabs{text-align:center}.tabs button{padding:8px 15px;border-radius:20px;border:1px solid #ddd;background:#fff;margin:3px}
 .tabs .on{background:#111;color:#f5c86b}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px}
-.card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 4px 15px #0002}
-.card img{width:100%;height:140px;object-fit:cover}
-.card div{padding:12px}.price{color:#b8860b;font-weight:bold;font-size:18px}
-.card button{width:100%;padding:10px;background:#111;color:#fff;border:0;border-radius:10px;margin-top:8px}
-.offer{background:#111;color:#f5c86b;text-align:center;padding:25px;border-radius:18px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.card{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 3px 10px #0002;font-size:12px}
+.card img{width:100%;height:70px;object-fit:cover}
+.card div{padding:7px}.price{color:#b8860b;font-weight:bold;font-size:14px}
+.card button{width:100%;padding:7px 2px;background:#111;color:#fff;border:0;border-radius:8px;margin-top:6px;font-size:12px}
+.offer{background:#111;color:#f5c86b;text-align:center;padding:22px;border-radius:16px}
 input,select,textarea{width:100%;padding:12px;margin:7px 0;border:1px solid #ddd;border-radius:10px}
 .stars{font-size:32px;text-align:center;cursor:pointer;color:#ccc}
 .stars .on{color:#ffb400}
-.wa{position:fixed;right:15px;bottom:15px;background:#25d366;color:#fff;padding:15px 18px;border-radius:50px;text-decoration:none;font-weight:bold;box-shadow:0 4px 15px #0004}
-iframe{width:100%;height:300px;border:0;border-radius:16px}
-footer{background:#111;color:#fff;text-align:center;padding:20px}
+.wa{position:fixed;right:14px;bottom:14px;background:#25d366;color:#fff;padding:13px 16px;border-radius:50px;text-decoration:none;font-weight:bold;box-shadow:0 4px 15px #0004}
+iframe{width:100%;height:280px;border:0;border-radius:14px}
+footer{background:#111;color:#fff;text-align:center;padding:18px}
 </style></head><body>
 
 <header><h2>✂️ Glow Style</h2><small>SALOON & BEAUTY PARLOUR</small></header>
@@ -48,7 +48,12 @@ footer{background:#111;color:#fff;text-align:center;padding:20px}
 <section id="book"><h2>📅 Appointment Book Karo</h2>
 <input id="name" placeholder="Aapka Naam">
 <input id="phone" placeholder="Mobile Number">
-<select id="ser"><option>Haircut - ₹199</option><option>Beard - ₹99</option><option>Facial - ₹999</option><option>Bridal Makeup - ₹9999</option><option>Mehndi - ₹499</option></select>
+<select id="ser">
+<option>Haircut + Styling - ₹199</option><option>Beard Trim - ₹99</option>
+<option>Hair Colour - ₹499</option><option>Gold Facial - ₹999</option>
+<option>Bridal Makeup HD - ₹9999</option><option>Mehndi Design - ₹499</option>
+<option>Hair Spa + Cutting - ₹699</option><option>Manicure + Pedicure - ₹699</option>
+</select>
 <input type="date" id="date"><input type="time" id="time">
 <button class="btn" style="width:100%" onclick="book()">WhatsApp Par Booking Bhejo</button>
 </section>
@@ -79,7 +84,7 @@ let S=[
 ["women","Hair Spa + Cutting",699,"60 min","https://images.unsplash.com/photo-1522337660859-02fbefca4702?w=600"],
 ["women","Manicure + Pedicure",699,"50 min","https://images.unsplash.com/photo-1604654894610-df63bc536371?w=600"]];
 function show(t,b){document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('on'));b.classList.add('on');
-list.innerHTML=S.filter(x=>t=='all'||x[0]==t).map(x=>`<div class="card"><img src="${x[4]}"><div><b>${x[1]}</b><br>⭐ 4.9<br><span class="price">₹${x[2]}</span> ⏰ ${x[3]}<button onclick="ser.value='${x[1]} - ₹${x[2]}';location.hash='book'">Book Karo</button></div></div>`).join('')}
+list.innerHTML=S.filter(x=>t=='all'||x[0]==t).map(x=>`<div class="card"><img src="${x[4]}"><div><b>${x[1]}</b><br>⭐ 4.9<br><span class="price">₹${x[2]}</span><br>⏰ ${x[3]}<button onclick="ser.value='${x[1]} - ₹${x[2]}';location.hash='book'">Book Karo</button></div></div>`).join('')}
 show('all',document.querySelector('.tabs button'));
 function book(){let t=`Appointment Booking%0A Naam: ${name.value}%0A Mobile: ${phone.value}%0A Service: ${ser.value}%0A Date: ${date.value} Time: ${time.value}`;
 open('https://wa.me/919335674911?text='+t)}
